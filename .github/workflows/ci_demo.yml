@@ -1,4 +1,3 @@
-
 name: CI DEMO
 
 on:
@@ -11,5 +10,5 @@ jobs:
     steps:
       - name: Demo pipeline
         run: echo "This is Demo pipeline"
-      - name: check user details
-        run: "GitHub user: ${{github.actor}}"
+      - name: Check user details
+        run: echo "GitHub user: ${{ github.actor }}"
