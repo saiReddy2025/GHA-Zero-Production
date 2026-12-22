@@ -2,14 +2,22 @@ name: CI DEMO
 
 on:
   push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Demo pipeline
         run: echo "This is Demo pipeline"
 
       - name: Check user details
-        run: echo "GitHub user: ${{ github.actor }}"
+        env:
+          GITHUB_ACTOR_NAME: ${{ github.actor }}
+        run: echo "GitHub user: ${GITHUB_ACTOR_NAME}"
