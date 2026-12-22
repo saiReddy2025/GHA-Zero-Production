@@ -1,28 +1,14 @@
 
-num1 = float(input("Enter first number: "))
-num2 = float(input("Enter second number: "))
+def add(a, b):
+    return a + b
 
-print("1. Addition")
-print("2. Subtraction")
-print("3. Multiplication")
-print("4. Division")
+def subtract(a, b):
+    return a - b
 
-choice = input("Enter your choice (1-4): ")
+def multiply(a, b):
+    return a * b
 
-if choice == "1":
-    print("Result:", num1 + num2)
-
-elif choice == "2":
-    print("Result:", num1 - num2)
-
-elif choice == "3":
-    print("Result:", num1 * num2)
-
-elif choice == "4":
-    if num2 != 0:
-        print("Result:", num1 / num2)
-    else:
-        print("Cannot divide by zero")
-
-else:
-    print("Invalid choice")
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
